@@ -1,0 +1,10 @@
+name = "woodfinish-ai"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+# Route: serves /api/summary on your Pages domain
+# After deploying, set this route in the Cloudflare dashboard or here:
+# routes = [{ pattern = "woodfinish.org/api/*", zone_name = "woodfinish.org" }]
+
+[ai]
+binding = "AI"

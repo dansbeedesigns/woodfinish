@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WoodFinish.org — Find the Right Finish for Your Project</title>
+  <meta name="description" content="Answer 5 quick questions and get a personalized wood finish recommendation — including prep steps, safety guidance, and application tips. Free, no ads.">
+  <meta property="og:title" content="WoodFinish.org — Find the Right Finish for Your Project">
+  <meta property="og:description" content="Answer 5 quick questions and get a personalized wood finish recommendation. Free, no ads, no agenda.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://woodfinish.org">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Slab:wght@300;400&family=Josefin+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header>
+    <a class="header-logo" href="/">
+      <img src="/assets/logo.png" alt="WoodFinish.org logo">
+      <span class="site-name">WoodFinish.org</span>
+    </a>
+    <div class="header-tagline">Finishing guidance for real woodworkers</div>
+    <div class="header-actions">
+      <button class="btn-restart" id="btn-restart" onclick="wizard.restart()">← Start Over</button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <div class="hero" id="hero-section">
+    <h1>Find the <span>right finish</span> for your project.</h1>
+    <p>Answer 5 questions about your project, your tools, and what you're after. We'll recommend the right finish and walk you through every step — prep, application, and what not to do.</p>
+  </div>
+
+  <!-- ============================================================
+       PROGRESS BAR
+       ============================================================ -->
+  <div class="wizard-progress" id="wizard-progress">
+    <div class="progress-track">
+      <div class="progress-step active" id="prog-1">
+        <div class="step-dot">1</div>
+        <div class="step-label">Project</div>
+      </div>
+      <div class="progress-step" id="prog-2">
+        <div class="step-dot">2</div>
+        <div class="step-label">Tools & PPE</div>
+      </div>
+      <div class="progress-step" id="prog-3">
+        <div class="step-dot">3</div>
+        <div class="step-label">Wood</div>
+      </div>
+      <div class="progress-step" id="prog-4">
+        <div class="step-dot">4</div>
+        <div class="step-label">Look</div>
+      </div>
+      <div class="progress-step" id="prog-5">
+        <div class="step-dot">5</div>
+        <div class="step-label">Priorities</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       WIZARD VIEW
+       ============================================================ -->
+  <div id="wizard-view">
+    <div class="wizard-container">
+
+      <!-- STEP 1: Project Type -->
+      <div class="wizard-step active" id="step-1">
+        <div class="step-header">
+          <span class="step-number">Step 1 of 5</span>
+          <h2 class="step-question">What are you finishing?</h2>
+          <p class="step-hint">Choose the option that best describes your project.</p>
+        </div>
+        <div class="options-grid cols-2">
+          <button class="option-btn" data-step="1" data-value="furniture" onclick="wizard.select(this)">
+            <span class="opt-icon">🪑</span>
+            <span class="opt-label">Indoor Furniture</span>
+            <span class="opt-desc">Tables, chairs, cabinets, shelves, dressers</span>
+          </button>
+          <button class="option-btn" data-step="1" data-value="crafts" onclick="wizard.select(this)">
+            <span class="opt-icon">🪵</span>
+            <span class="opt-label">Small Objects & Crafts</span>
+            <span class="opt-desc">Boxes, gifts, turned pieces, decorative objects</span>
+          </button>
+          <button class="option-btn" data-step="1" data-value="outdoor" onclick="wizard.select(this)">
+            <span class="opt-icon">🌲</span>
+            <span class="opt-label">Outdoor / Exterior</span>
+            <span class="opt-desc">Patio furniture, gates, fences, exterior doors</span>
+          </button>
+          <button class="option-btn" data-step="1" data-value="food-contact" onclick="wizard.select(this)">
+            <span class="opt-icon">🍽️</span>
+            <span class="opt-label">Food-Contact Surface</span>
+            <span class="opt-desc">Cutting boards, bowls, utensils, butcher blocks</span>
+          </button>
+          <button class="option-btn" data-step="1" data-value="floors" onclick="wizard.select(this)">
+            <span class="opt-icon">🏠</span>
+            <span class="opt-label">Floors or Decking</span>
+            <span class="opt-desc">Hardwood floors, decks, stairs</span>
+          </button>
+          <button class="option-btn" data-step="1" data-value="art-decorative" onclick="wizard.select(this)">
+            <span class="opt-icon">🎨</span>
+            <span class="opt-label">Art / Decorative</span>
+            <span class="opt-desc">Artwork, carvings, signs, display pieces</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <div></div>
+          <button class="btn-next" id="next-1" onclick="wizard.next(1)" disabled>Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Tools & PPE (multi-select) -->
+      <div class="wizard-step" id="step-2">
+        <div class="step-header">
+          <span class="step-number">Step 2 of 5</span>
+          <h2 class="step-question">What tools and protective equipment do you have?</h2>
+          <p class="step-hint">Select all that apply. This helps us recommend finishes that are safe and practical for your setup.</p>
+        </div>
+        <div class="options-grid cols-2">
+          <button class="option-btn multi-select" data-step="2" data-value="respirator" onclick="wizard.toggle(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Respirator</span>
+              <span class="opt-desc">N95 or better, with organic vapor cartridges</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="2" data-value="ventilation" onclick="wizard.toggle(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Exhaust Fan / Ventilation</span>
+              <span class="opt-desc">Dedicated fan moving air out of your workspace</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="2" data-value="hvlp" onclick="wizard.toggle(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">HVLP Spray Gun</span>
+              <span class="opt-desc">High-volume low-pressure spray system</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="2" data-value="airless" onclick="wizard.toggle(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Airless Sprayer</span>
+              <span class="opt-desc">High-pressure pump sprayer</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="2" data-value="brushes" onclick="wizard.toggle(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Brushes / Foam Applicators</span>
+              <span class="opt-desc">Quality bristle or foam brushes for applying finish</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="2" data-value="rags" onclick="wizard.toggle(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Lint-Free Rags / Wipe Applicators</span>
+              <span class="opt-desc">Cotton rags or wipe-on pads for wiping finishes</span>
+            </div>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="wizard.back(2)">← Back</button>
+          <button class="btn-next" id="next-2" onclick="wizard.next(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Wood Situation -->
+      <div class="wizard-step" id="step-3">
+        <div class="step-header">
+          <span class="step-number">Step 3 of 5</span>
+          <h2 class="step-question">What's the current state of your wood?</h2>
+          <p class="step-hint">This affects which prep steps you'll need before applying any finish.</p>
+        </div>
+        <div class="options-grid cols-2">
+          <button class="option-btn" data-step="3" data-value="raw" onclick="wizard.select(this)">
+            <span class="opt-icon">🪚</span>
+            <span class="opt-label">Raw / Unfinished</span>
+            <span class="opt-desc">Fresh from the mill or shop — never been finished</span>
+          </button>
+          <button class="option-btn" data-step="3" data-value="previously-finished" onclick="wizard.select(this)">
+            <span class="opt-icon">🔄</span>
+            <span class="opt-label">Previously Finished</span>
+            <span class="opt-desc">Has an existing finish that needs refreshing or replacing</span>
+          </button>
+          <button class="option-btn" data-step="3" data-value="has-stain" onclick="wizard.select(this)">
+            <span class="opt-icon">🎨</span>
+            <span class="opt-label">Stain Already Applied</span>
+            <span class="opt-desc">Stain or dye is on the wood, needs a protective topcoat</span>
+          </button>
+          <button class="option-btn" data-step="3" data-value="unknown-salvage" onclick="wizard.select(this)">
+            <span class="opt-icon">❓</span>
+            <span class="opt-label">Unknown / Salvage</span>
+            <span class="opt-desc">Old wood, reclaimed material, or unsure what's on it</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="wizard.back(3)">← Back</button>
+          <button class="btn-next" id="next-3" onclick="wizard.next(3)" disabled>Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Look -->
+      <div class="wizard-step" id="step-4">
+        <div class="step-header">
+          <span class="step-number">Step 4 of 5</span>
+          <h2 class="step-question">What look are you going for?</h2>
+          <p class="step-hint">Think about the finished piece — what do you want it to look like?</p>
+        </div>
+        <div class="options-grid cols-3">
+          <button class="option-btn" data-step="4" data-value="natural" onclick="wizard.select(this)">
+            <span class="opt-icon">🌿</span>
+            <span class="opt-label">Natural / Clear</span>
+            <span class="opt-desc">Wood looks as-is, minimal color change</span>
+          </button>
+          <button class="option-btn" data-step="4" data-value="enhance" onclick="wizard.select(this)">
+            <span class="opt-icon">✨</span>
+            <span class="opt-label">Enhance the Grain</span>
+            <span class="opt-desc">Deepen the color, make the grain pop</span>
+          </button>
+          <button class="option-btn" data-step="4" data-value="color-stain" onclick="wizard.select(this)">
+            <span class="opt-icon">🎨</span>
+            <span class="opt-label">Add Color / Stain</span>
+            <span class="opt-desc">Change the color with stain or dye</span>
+          </button>
+          <button class="option-btn" data-step="4" data-value="painted" onclick="wizard.select(this)">
+            <span class="opt-icon">🖌️</span>
+            <span class="opt-label">Painted / Opaque</span>
+            <span class="opt-desc">Solid color, wood grain hidden</span>
+          </button>
+          <button class="option-btn" data-step="4" data-value="whitewash" onclick="wizard.select(this)">
+            <span class="opt-icon">🤍</span>
+            <span class="opt-label">Whitewash / Pickled</span>
+            <span class="opt-desc">Light, bleached, grain-visible effect</span>
+          </button>
+          <button class="option-btn" data-step="4" data-value="gloss" onclick="wizard.select(this)">
+            <span class="opt-icon">💎</span>
+            <span class="opt-label">High Gloss</span>
+            <span class="opt-desc">Mirror-like, piano finish look</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="wizard.back(4)">← Back</button>
+          <button class="btn-next" id="next-4" onclick="wizard.next(4)" disabled>Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Priorities (multi-select, max 2) -->
+      <div class="wizard-step" id="step-5">
+        <div class="step-header">
+          <span class="step-number">Step 5 of 5</span>
+          <h2 class="step-question">What matters most to you?</h2>
+          <p class="step-hint">Choose up to 2 priorities. These shape which finish we recommend.</p>
+        </div>
+        <div class="priority-hint">Selected: <span id="priority-count">0</span> / 2</div>
+        <div class="options-grid cols-2">
+          <button class="option-btn multi-select" data-step="5" data-value="durability" onclick="wizard.togglePriority(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Durability</span>
+              <span class="opt-desc">Holds up to daily use, water, heat</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="5" data-value="ease" onclick="wizard.togglePriority(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Ease of Application</span>
+              <span class="opt-desc">Forgiving, beginner-friendly process</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="5" data-value="fast-drying" onclick="wizard.togglePriority(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Fast Drying</span>
+              <span class="opt-desc">Get it done in a day or weekend</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="5" data-value="food-safe" onclick="wizard.togglePriority(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Food Safety</span>
+              <span class="opt-desc">Safe for surfaces that contact food</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="5" data-value="reversibility" onclick="wizard.togglePriority(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Reversibility</span>
+              <span class="opt-desc">Can strip and redo if needed</span>
+            </div>
+          </button>
+          <button class="option-btn multi-select" data-step="5" data-value="budget" onclick="wizard.togglePriority(this)">
+            <div class="opt-check">✓</div>
+            <div class="opt-body">
+              <span class="opt-label">Budget / Low Cost</span>
+              <span class="opt-desc">Keep material costs low</span>
+            </div>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="wizard.back(5)">← Back</button>
+          <button class="btn-next btn-submit" id="next-5" onclick="wizard.submit()">Get My Recommendation →</button>
+        </div>
+      </div>
+
+    </div><!-- /wizard-container -->
+  </div><!-- /wizard-view -->
+
+  <!-- ============================================================
+       RESULTS VIEW
+       ============================================================ -->
+  <div id="results-view">
+    <div class="results-container">
+
+      <!-- AI Summary -->
+      <div class="results-hero">
+        <span class="label">Your Personalized Recommendation</span>
+        <h2 id="results-headline">Your Finish Recommendation</h2>
+        <div class="ai-summary loading" id="ai-summary">Getting your personalized guidance…</div>
+      </div>
+
+      <!-- Safety alerts (injected by JS) -->
+      <div id="safety-alerts"></div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <div class="actions-label">Save or share your results</div>
+        <button class="btn-action primary-action" onclick="wizard.printResults()">
+          <span class="icon">🖨️</span> Print / Save as PDF
+        </button>
+        <button class="btn-action" id="btn-copy-link" onclick="wizard.copyLink()">
+          <span class="icon">🔗</span> Copy Shareable Link
+        </button>
+        <span class="copy-feedback" id="copy-feedback">Link copied!</span>
+        <button class="btn-action" onclick="wizard.restart()">
+          <span class="icon">↩</span> Start Over
+        </button>
+      </div>
+
+      <!-- Recommended Finishes -->
+      <div class="results-section" id="finishes-section">
+        <div class="results-section-header">
+          <span class="label">Recommended Finishes</span>
+        </div>
+        <div id="finish-cards"><!-- injected by JS --></div>
+      </div>
+
+      <!-- Prep Steps -->
+      <div class="results-section" id="prep-section">
+        <div class="results-section-header">
+          <span class="label">Surface Preparation</span>
+        </div>
+        <ul class="step-list" id="prep-steps"><!-- injected by JS --></ul>
+      </div>
+
+      <!-- Application Steps (for top finish) -->
+      <div class="results-section" id="application-section">
+        <div class="results-section-header">
+          <span class="label">Application Steps</span>
+          <span style="font-family:'Josefin Sans',sans-serif; font-size:0.72rem; color:var(--text-secondary);" id="application-label"></span>
+        </div>
+        <ul class="step-list" id="application-steps"><!-- injected by JS --></ul>
+      </div>
+
+      <!-- Common Mistakes -->
+      <div class="results-section" id="mistakes-section">
+        <div class="results-section-header">
+          <span class="label">Common Mistakes to Avoid</span>
+        </div>
+        <ul class="mistakes-list" id="mistakes-list"><!-- injected by JS --></ul>
+      </div>
+
+    </div><!-- /results-container -->
+  </div><!-- /results-view -->
+
+  <!-- Tooltip -->
+  <div id="tooltip"></div>
+
+  <!-- Footer -->
+  <footer>
+    <p>WoodFinish.org — Free finishing guidance for woodworkers. No ads, no sponsors, no agenda.<br>
+    Built by <a href="https://knowyourwood.org">KnowYourWood.org</a></p>
+  </footer>
+
+  <script src="/js/wizard.js"></script>
+</body>
+</html>

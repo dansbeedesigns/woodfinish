@@ -1,0 +1,300 @@
+{
+  "_comment": "Decision tree logic for WoodFinish.org wizard. Evaluates wizard answers and returns ranked finish recommendations with prep guidance.",
+
+  "finishFilters": {
+    "_comment": "These rules ELIMINATE finishes from consideration based on hard constraints.",
+    "foodContact": {
+      "allowedFinishes": ["food-safe-mineral-oil", "shellac", "hard-wax-oil"],
+      "reason": "Food-contact surfaces require food-safe finishes only."
+    },
+    "exterior": {
+      "allowedFinishes": ["exterior-varnish", "exterior-oil-stain"],
+      "reason": "Exterior projects require finishes rated for outdoor use."
+    },
+    "noPPE": {
+      "_comment": "User has no respirator AND no ventilation fan — eliminates solvent-heavy finishes",
+      "blockedFinishes": ["oil-based-poly", "lacquer", "exterior-varnish"],
+      "reason": "These finishes require respiratory protection and dedicated ventilation."
+    },
+    "noVentilation": {
+      "_comment": "User has no exhaust fan/ventilation — restrict to low-VOC options",
+      "blockedFinishes": ["lacquer", "oil-based-poly"],
+      "reason": "These finishes require dedicated ventilation for safe use."
+    },
+    "noSprayEquipment": {
+      "_comment": "User has no HVLP or airless — eliminate spray-only finishes",
+      "blockedFinishes": ["lacquer"],
+      "reason": "Lacquer requires spray application equipment."
+    },
+    "paintedLook": {
+      "allowedFinishes": ["milk-paint", "chalk-paint"],
+      "reason": "Painted/opaque finish requires paint products."
+    },
+    "whitewashLook": {
+      "allowedFinishes": ["milk-paint", "chalk-paint"],
+      "reason": "Whitewash/pickled look is best achieved with milk paint or diluted chalk paint."
+    }
+  },
+
+  "projectTypeGuidance": {
+    "furniture": {
+      "headline": "Indoor Furniture",
+      "prepHighlights": ["Sand to 150–180 grit", "Address any scratches or mill marks before finishing — they'll be more visible after finish", "Raise the grain before water-based finishes"],
+      "priorityFinishes": ["water-based-poly", "oil-based-poly", "shellac", "hard-wax-oil", "wiping-oil"],
+      "notes": "Furniture needs a balance of durability and appearance. A dining table needs more protection than a display shelf."
+    },
+    "crafts": {
+      "headline": "Small Objects & Crafts",
+      "prepHighlights": ["Sand to 220 grit for smoothest results", "Small objects can be hand-sanded easily — take your time"],
+      "priorityFinishes": ["shellac", "wiping-oil", "water-based-poly", "paste-wax", "milk-paint"],
+      "notes": "Small decorative objects often prioritize appearance over durability. Shellac and wax are excellent here."
+    },
+    "outdoor": {
+      "headline": "Outdoor / Exterior Project",
+      "prepHighlights": ["Clean and dry the wood completely — even recently cut lumber can hold significant moisture", "Check moisture content if possible — should be below 15%", "For weathered wood, clean with wood brightener first"],
+      "priorityFinishes": ["exterior-varnish", "exterior-oil-stain"],
+      "notes": "Interior finishes will fail outdoors, often within a single season. Only use exterior-rated products."
+    },
+    "food-contact": {
+      "headline": "Food-Contact Surface",
+      "prepHighlights": ["Sand to 180–220 grit", "Make sure wood is completely dry", "Never use finishes that aren't explicitly food-safe"],
+      "priorityFinishes": ["food-safe-mineral-oil", "shellac", "hard-wax-oil"],
+      "notes": "Only food-safe finishes should be used on cutting boards, bowls, utensils, and anything that contacts food directly."
+    },
+    "floors": {
+      "headline": "Floors & Decking",
+      "prepHighlights": ["Sand floors with a drum sander, working through grits 36–60–80–100–120", "Vacuum and tack cloth between grits", "Floors get more abuse than any other surface — don't skimp on coats"],
+      "priorityFinishes": ["water-based-poly", "oil-based-poly", "hard-wax-oil"],
+      "notes": "Floors need maximum durability. Apply at least 3–4 coats, more in high-traffic areas."
+    },
+    "art-decorative": {
+      "headline": "Art / Decorative Piece",
+      "prepHighlights": ["Sand to 220 grit or finer", "For carved or routed surfaces, use a small brush or aerosol to reach details"],
+      "priorityFinishes": ["shellac", "wiping-oil", "paste-wax", "milk-paint", "water-based-poly"],
+      "notes": "Decorative pieces rarely need heavy protection. Emphasize appearance — shellac and wax give beautiful results with minimal effort."
+    }
+  },
+
+  "ppeGuidance": {
+    "_comment": "Based on PPE the user has, provide tailored safety guidance alongside recommendations.",
+    "hasRespirator": "You have a respirator — good. Make sure you're using organic vapor cartridges (OV) for solvent-based finishes, not just a dust mask. Dust masks don't filter solvent fumes.",
+    "hasVentilation": "You have exhaust fan ventilation — good. Position it to pull fumes away from you, not across your face.",
+    "hasHVLP": "You have an HVLP sprayer — this opens up lacquer and spray finishes. Remember that spraying increases fume concentration dramatically — ventilation and respiratory protection are even more important when spraying.",
+    "hasAirless": "An airless sprayer is typically used for thicker coatings like exterior stain or primer. For fine furniture finishes, an HVLP gives better control.",
+    "hasBrushes": "Brushes work well for most film finishes. For water-based finishes, use synthetic bristle brushes. For oil-based finishes, use natural bristle (China bristle) brushes.",
+    "hasRags": "Rags and wipe-on application are ideal for wiping oils, hard wax oils, and wipe-on poly. Important: oily rags are a spontaneous combustion hazard — always lay them flat to dry outdoors, never ball them up.",
+    "noEquipment": "Without spray equipment, you're limited to brush and wipe-on application — which covers most excellent finish options. A good brush and lint-free rags are all you need for oil, poly, shellac, or wax."
+  },
+
+  "safetyAlerts": {
+    "_comment": "Warnings injected based on PPE gaps + finish choice combination.",
+    "solventFinishNoRespirator": {
+      "level": "warning",
+      "message": "This finish produces solvent fumes that require respiratory protection. Without a respirator rated for organic vapors (not a dust mask), you should choose a water-based alternative instead."
+    },
+    "solventFinishNoVentilation": {
+      "level": "warning",
+      "message": "This finish requires dedicated ventilation — a window isn't enough. An exhaust fan that moves air out of your workspace is required when using solvent-based finishes."
+    },
+    "lacquerNoSpray": {
+      "level": "error",
+      "message": "Lacquer requires spray equipment to apply correctly. Without an HVLP or airless sprayer, choose a different finish."
+    },
+    "oilRagFireHazard": {
+      "level": "info",
+      "message": "Oil-soaked rags are a spontaneous combustion hazard. Always lay them flat outside to dry completely, or submerge in water in a metal container before disposal. Never ball them up and throw in the trash."
+    },
+    "foodContactUnsafeFinish": {
+      "level": "error",
+      "message": "The finish you're considering is not food-safe. For cutting boards, bowls, and utensils that contact food, use mineral oil, food-grade hard wax oil, or shellac only."
+    }
+  },
+
+  "prepStepsByWoodSituation": {
+    "raw": {
+      "headline": "Raw / Unfinished Wood",
+      "steps": [
+        "Inspect the surface in raking light (hold a lamp at a low angle) — this reveals scratches, mill marks, and glue spots you can't see in normal light.",
+        "Remove any glue squeeze-out completely — finish won't penetrate or adhere over dried glue, leaving light spots.",
+        "Sand progressively: start at 80–100 grit if the surface is rough, 120 if it's fairly smooth, and work up to 150–180. For very fine work, finish at 220.",
+        "Always sand with the grain on the final grits — cross-grain scratches show through finish.",
+        "After final sanding, remove all dust. Use a vacuum first, then a tack cloth or (for water-based finishes) a barely damp rag.",
+        "For water-based finishes: raise the grain by wiping with a damp cloth, let dry, then sand lightly with 220. This prevents the first coat of finish from doing it in the worst way."
+      ]
+    },
+    "previously-finished": {
+      "headline": "Previously Finished Wood",
+      "steps": [
+        "Identify what's on there. Water beads up on varnish/poly. Wipe with denatured alcohol — if finish dissolves, it's shellac. Wipe with lacquer thinner — if it dissolves, it's lacquer.",
+        "Assess the existing finish: Is it peeling, cracking, or failing? If so, it needs to come off. If it's just dull or scratched, you may be able to scuff and recoat.",
+        "For recoating in place: scuff-sand the entire surface with 150–220 grit to give the new finish something to grab. Wipe away all dust.",
+        "For stripping: use a chemical stripper appropriate to the existing finish type, following safety instructions. Strip to bare wood, neutralize per product directions, and let dry fully before refinishing.",
+        "Make sure the existing and new finish are compatible before applying."
+      ]
+    },
+    "has-stain": {
+      "headline": "Wood with Stain Already Applied",
+      "steps": [
+        "Make sure the stain is fully cured before topcoating — oil-based stains can take 24–72 hours depending on temperature and humidity.",
+        "Do not sand through the stain color — sand very lightly (320 grit) if at all, just to knock down dust nibs.",
+        "Check compatibility: oil-based stain + water-based topcoat is generally fine if the stain is cured, but test in an inconspicuous area first.",
+        "Gel stains are typically compatible with most topcoats.",
+        "Do not use shellac over most stains unless you used a water-based or NGR (non-grain-raising) dye."
+      ]
+    },
+    "unknown-salvage": {
+      "headline": "Unknown / Salvage Wood",
+      "steps": [
+        "Test for previous finish: wipe with denatured alcohol (dissolves shellac), lacquer thinner (dissolves lacquer), mineral spirits (loosens oil/wax). Look for what comes off.",
+        "If the surface has wax on it, remove all of it with mineral spirits before any finishing — wax prevents adhesion of virtually everything.",
+        "If the wood is contaminated with oil, silicone, or unknown substances, it may need to be stripped or planed to get to clean wood.",
+        "Sand as needed to remove old finish remnants. Start with 80 grit if the surface is rough or heavily contaminated.",
+        "Test your chosen finish on a scrap or inconspicuous area first — unknown woods can have unusual reactions to certain finishes."
+      ]
+    }
+  },
+
+  "lookGuidance": {
+    "natural": {
+      "description": "You want the wood to look as close to its natural, unfinished state as possible.",
+      "recommendations": "Wiping oil, hard wax oil, and wax give the most natural look — they enhance the wood without building a visible film. Shellac adds a slight amber warmth. Water-based poly is the clearest film finish.",
+      "avoidNote": "Avoid oil-based poly if a natural look is important — it adds a significant amber tint."
+    },
+    "enhance": {
+      "description": "You want to deepen the color and make the grain pop without adding obvious color.",
+      "recommendations": "Oil-based poly, wiping oil, or hard wax oil will all enrich and deepen the grain. Oil-based products add more warmth and depth than water-based.",
+      "avoidNote": "Water-based finishes are clearer but may look flat on woods like walnut or cherry."
+    },
+    "color-stain": {
+      "description": "You want to add color to the wood with stain or dye.",
+      "recommendations": "Apply your stain first, let it cure fully, then topcoat. Most film finishes work over stain. Match stain base (oil or water) to topcoat, or use shellac as a universal barrier between them.",
+      "avoidNote": "Staining and topcoating are two separate steps — don't confuse stain (which adds color) with finish (which protects)."
+    },
+    "painted": {
+      "description": "You want an opaque, painted surface.",
+      "recommendations": "Chalk paint or milk paint for a traditional, matte look. Latex or alkyd paint for a conventional painted finish. Always topcoat paint with wax or poly for durability.",
+      "avoidNote": "Painting over bare wood often requires a primer coat first for even coverage."
+    },
+    "whitewash": {
+      "description": "You want a whitewashed, bleached, or pickled look.",
+      "recommendations": "Thin white or off-white milk paint with water and apply as a wash, wiping into the grain. Or use a commercial pickling stain. Top with wax to protect.",
+      "avoidNote": "True whitewash effects require the grain to show through — don't use opaque paint."
+    },
+    "gloss": {
+      "description": "You want a high-gloss, mirror-like surface.",
+      "recommendations": "Build 4–6 coats of water-based or oil-based poly, lacquer, or shellac. After the final coat cures, wet-sand from 400 through 1000 grit, then use automotive polishing compound to bring it to a mirror finish.",
+      "avoidNote": "High gloss requires a perfectly flat surface — any imperfection is magnified. Grain filler may be needed on open-grain woods like oak or ash."
+    },
+    "matte": {
+      "description": "You want a flat, low-sheen, non-reflective finish.",
+      "recommendations": "Most finishes come in matte sheens. Wiping oil and hard wax oil are naturally matte. For poly or lacquer, use the matte version or apply a final coat of wax over a satin finish.",
+      "avoidNote": "True matte finishes show fingerprints and marks more than satin or semi-gloss."
+    }
+  },
+
+  "priorityScoring": {
+    "_comment": "These weights adjust finish scoring based on what the user said matters most. Higher weight = more important to this user.",
+    "durability": {
+      "finishScores": {
+        "oil-based-poly": 5,
+        "water-based-poly": 4,
+        "exterior-varnish": 4,
+        "hard-wax-oil": 3,
+        "water-based-lacquer": 3,
+        "lacquer": 3,
+        "shellac": 2,
+        "wiping-oil": 2,
+        "exterior-oil-stain": 2,
+        "paste-wax": 1,
+        "milk-paint": 1,
+        "chalk-paint": 1,
+        "food-safe-mineral-oil": 1
+      }
+    },
+    "ease": {
+      "finishScores": {
+        "paste-wax": 5,
+        "chalk-paint": 5,
+        "milk-paint": 4,
+        "wiping-oil": 5,
+        "food-safe-mineral-oil": 5,
+        "hard-wax-oil": 4,
+        "shellac": 4,
+        "water-based-poly": 3,
+        "exterior-oil-stain": 4,
+        "water-based-lacquer": 3,
+        "oil-based-poly": 3,
+        "exterior-varnish": 3,
+        "lacquer": 3
+      }
+    },
+    "fast-drying": {
+      "finishScores": {
+        "shellac": 5,
+        "water-based-lacquer": 5,
+        "lacquer": 5,
+        "water-based-poly": 4,
+        "chalk-paint": 4,
+        "milk-paint": 4,
+        "paste-wax": 5,
+        "hard-wax-oil": 3,
+        "wiping-oil": 2,
+        "food-safe-mineral-oil": 3,
+        "oil-based-poly": 1,
+        "exterior-varnish": 1,
+        "exterior-oil-stain": 2
+      }
+    },
+    "food-safe": {
+      "finishScores": {
+        "food-safe-mineral-oil": 5,
+        "shellac": 4,
+        "hard-wax-oil": 4,
+        "paste-wax": 2,
+        "milk-paint": 2,
+        "wiping-oil": 1,
+        "water-based-poly": 0,
+        "oil-based-poly": 0,
+        "lacquer": 0,
+        "water-based-lacquer": 0,
+        "exterior-varnish": 0,
+        "exterior-oil-stain": 0,
+        "chalk-paint": 0
+      }
+    },
+    "reversibility": {
+      "finishScores": {
+        "shellac": 5,
+        "paste-wax": 5,
+        "food-safe-mineral-oil": 5,
+        "wiping-oil": 4,
+        "milk-paint": 4,
+        "hard-wax-oil": 3,
+        "chalk-paint": 3,
+        "water-based-lacquer": 2,
+        "water-based-poly": 2,
+        "lacquer": 4,
+        "exterior-oil-stain": 3,
+        "oil-based-poly": 1,
+        "exterior-varnish": 1
+      }
+    },
+    "budget": {
+      "finishScores": {
+        "food-safe-mineral-oil": 5,
+        "paste-wax": 5,
+        "wiping-oil": 4,
+        "shellac": 4,
+        "water-based-poly": 4,
+        "oil-based-poly": 4,
+        "milk-paint": 4,
+        "chalk-paint": 3,
+        "exterior-oil-stain": 3,
+        "lacquer": 4,
+        "water-based-lacquer": 3,
+        "exterior-varnish": 3,
+        "hard-wax-oil": 2
+      }
+    }
+  }
+}
