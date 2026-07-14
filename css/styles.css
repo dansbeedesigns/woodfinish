@@ -901,11 +901,18 @@ footer p {
   font-family: 'Josefin Sans', sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: var(--mid-teal);
+  color: var(--amber);
 }
 
 footer a {
-  color: var(--text-secondary);
+  color: var(--amber);
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+
+footer a:hover {
+  opacity: 1;
+  text-decoration: none;
 }
 
 /* ============================================================
