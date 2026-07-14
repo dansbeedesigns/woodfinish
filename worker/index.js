@@ -160,7 +160,7 @@ export default {
     var prompt = buildPrompt(data);
 
     try {
-      var aiResponse = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      var aiResponse = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
         messages: [
           {
             role: 'system',
@@ -187,12 +187,11 @@ export default {
       });
 
     } catch (err) {
-      console.error('AI error:', err);
-      // Return a reasonable fallback so the page still works
+      var errMsg = err && err.message ? err.message : String(err);
+      console.error('AI error:', errMsg);
       var fallback = data.topFinish
         ? data.topFinish + ' is a strong choice for your ' + (PROJECT_LABELS[data.project] || 'project') + '. Follow the preparation steps carefully — surface prep is where most finishing problems start. Apply thin coats, give each one time to dry, and sand lightly between them for the best result.'
         : 'Follow the preparation and application steps below for the best result. Surface prep is where most finishing problems start — take your time there.';
-
       return new Response(JSON.stringify({ summary: fallback }), {
         status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }

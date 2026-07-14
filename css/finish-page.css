@@ -1,0 +1,410 @@
+/* WoodFinish.org — Individual Finish Page Styles */
+
+/* ============================================================
+   FINISH HERO
+   ============================================================ */
+.finish-hero {
+  background: var(--deep-teal);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 1.5rem 1.75rem;
+}
+
+.finish-hero-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.back-link:hover { color: var(--amber); text-decoration: none; }
+
+.finish-hero .label {
+  display: block;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.finish-hero h1 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--white);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.9rem;
+  line-height: 1.1;
+}
+
+/* ============================================================
+   FACT TAGS
+   ============================================================ */
+.fact-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fact-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+  background: var(--accent-teal);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.fact-tag.good {
+  background: rgba(46, 204, 113, 0.12);
+  color: #2ecc71;
+  border-color: rgba(46, 204, 113, 0.3);
+}
+
+.fact-tag.warn {
+  background: rgba(192, 57, 43, 0.1);
+  color: #e07060;
+  border-color: rgba(192, 57, 43, 0.3);
+}
+
+/* ============================================================
+   PAGE LAYOUT
+   ============================================================ */
+.finish-page-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 760px) {
+  .finish-page-container {
+    grid-template-columns: 1fr 280px;
+    align-items: start;
+  }
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.finish-section {
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.content-text {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 300;
+  font-size: 0.92rem;
+  color: var(--cream);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.content-text.lead {
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+/* Step list (reuse from styles.css) */
+.step-list {
+  list-style: none;
+  counter-reset: step-counter;
+  padding: 0;
+}
+
+.step-list li {
+  counter-increment: step-counter;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  align-items: flex-start;
+}
+
+.step-list li::before {
+  content: counter(step-counter);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--text-dark);
+  background: var(--amber);
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.step-list li .step-text {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: var(--cream);
+  line-height: 1.65;
+}
+
+/* Mistakes list */
+.mistakes-list {
+  list-style: none;
+  padding: 0;
+}
+
+.mistakes-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.65rem;
+  font-family: 'Roboto Slab', serif;
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: var(--cream);
+  line-height: 1.55;
+}
+
+.mistakes-list li::before {
+  content: '⚠';
+  color: var(--amber);
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+/* Compatibility */
+.compat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 500px) {
+  .compat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.compat-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+}
+
+.compat-list li {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 300;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+}
+
+.compat-list.good li { color: #7dcfcf; }
+.compat-list.bad li { color: #e07060; }
+
+/* Ratings */
+.finish-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 1.25rem;
+}
+
+.rating-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rating-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.rating-dots { display: flex; gap: 3px; }
+
+.rating-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.rating-dot.filled { background: var(--amber); }
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.finish-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.sidebar-card .label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Brand tags */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.brand-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: var(--accent-teal);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+}
+
+/* Glance table */
+.glance-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.glance-table td {
+  padding: 0.35rem 0;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.glance-table td:first-child {
+  width: 45%;
+}
+
+/* CTA card */
+.cta-card {
+  border-color: var(--amber);
+}
+
+.cta-card p {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 300;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 0.9rem;
+}
+
+.btn-cta {
+  display: block;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  background: var(--amber);
+  color: var(--text-dark);
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.btn-cta:hover { opacity: 0.88; text-decoration: none; }
+
+/* ============================================================
+   RELATED FINISHES
+   ============================================================ */
+.related-section {
+  background: var(--sidebar-bg);
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+  margin-top: 1rem;
+}
+
+.related-section .label {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.related-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+  display: block;
+}
+
+.related-card:hover {
+  border-color: var(--amber);
+  background: var(--hover-bg);
+  text-decoration: none;
+}
+
+.related-name {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.related-desc {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 300;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  header, .back-link, .cta-card, .related-section, footer { display: none !important; }
+  body { background: #fff; color: #1a1a1a; }
+  .finish-hero { background: #f5f5f0; border: none; }
+  .finish-hero h1 { color: #1a1a1a; }
+  .finish-page-container { grid-template-columns: 1fr; }
+  .finish-sidebar { display: none; }
+}

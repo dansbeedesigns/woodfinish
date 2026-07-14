@@ -432,7 +432,8 @@
           '<div class="finish-ratings">' + ratingsHTML + '</div>' +
           '<p class="finish-summary">' + f.plainSummary + '</p>' +
           (f.safetyNotes ? '<p class="finish-summary" style="color:var(--text-secondary); font-size:0.82rem;">⚠ ' + f.safetyNotes + '</p>' : '') +
-          brandsHTML;
+          brandsHTML +
+          '<div style="margin-top:0.85rem;"><a href="/finishes/' + f.id + '/" style="font-family:\'Josefin Sans\',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);">Full Guide →</a></div>';
 
         cardsEl.appendChild(card);
       });
